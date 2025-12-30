@@ -1,0 +1,472 @@
+/* --- 1. DESIGN SYSTEM & VARIABLES --- */
+:root {
+    --bg-deep: #0a0c10;
+    /* Darkest for Section 1, 3, 5, 7 */
+    --bg-slate: #161920;
+    /* Slate for Section 2, 4, 6 */
+    --text-main: #ffffff;
+    --text-dim: #94a3b8;
+    --accent: #c5a358;
+    /* Gold Accent */
+    --card-border: rgba(255, 255, 255, 0.05);
+    --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- 2. NAVIGATION --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 10%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 12, 16, 0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--card-border);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--accent);
+}
+
+/* --- 3. SHARED LAYOUT --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+section {
+    padding: 8rem 0;
+    position: relative;
+}
+
+.tag {
+    color: var(--accent);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+}
+
+h2::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    background: var(--accent);
+    margin-right: 15px;
+}
+
+.highlight {
+    color: var(--accent);
+}
+
+/* --- 4. HERO SECTION (Deep) --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--bg-deep);
+}
+
+.hero-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    width: 100%;
+}
+
+.hero-text h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    max-width: 500px;
+}
+
+.profile-circle {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--accent), transparent);
+    box-shadow: 0 0 50px rgba(197, 163, 88, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-circle img {
+    width: 95%;
+    height: 95%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--bg-deep);
+}
+
+/* --- 5. ABOUT SECTION (Slate) + IMAGE EFFECT --- */
+.about-section {
+    background: var(--bg-slate);
+}
+
+.about-flex {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    z-index: 1;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    filter: grayscale(30%);
+    transition: var(--transition);
+}
+
+/* The Moving Golden Frame */
+.image-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: -20px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--accent);
+    border-radius: 15px;
+    z-index: -1;
+    transition: var(--transition);
+}
+
+.about-image:hover img {
+    filter: grayscale(0%);
+    transform: translate(15px, -15px);
+}
+
+.about-image:hover .image-wrapper::after {
+    transform: translate(-15px, 15px);
+    box-shadow: 0 0 20px rgba(197, 163, 88, 0.3);
+}
+
+.about-content {
+    flex: 1.2;
+}
+
+.personal-info {
+    list-style: none;
+    margin-bottom: 1.5rem;
+    color: var(--text-dim);
+}
+
+.personal-info b {
+    color: var(--text-main);
+}
+
+/* --- 6. EDUCATION SECTION (Deep) --- */
+.education-section {
+    background: var(--bg-deep);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.info-box {
+    background: var(--bg-slate);
+    padding: 2.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    transition: 0.4s;
+}
+
+.info-box:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+}
+
+/* --- 7. EXPERIENCE SECTION (Slate) --- */
+.experience-section {
+    background: var(--bg-slate);
+}
+
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 2px solid var(--accent);
+    margin-top: 2rem;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -37px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background: var(--bg-slate);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+}
+
+.timeline-date {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+/* --- 8. SKILLS SECTION (Deep) --- */
+.skills-section {
+    background: var(--bg-deep);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #1e293b;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.progress {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+.skill-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.skill-tag {
+    background: var(--bg-slate);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: 1px solid var(--card-border);
+    transition: 0.3s;
+}
+
+.skill-tag:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* --- 9. ACTIVITIES SECTION (Slate) --- */
+.activities-section {
+    background: var(--bg-slate);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--bg-deep);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+}
+
+.card-img {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%);
+    transition: 0.5s;
+}
+
+.card:hover .card-img {
+    filter: grayscale(0%);
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+/* --- 10. CONTACT SECTION (Deep) --- */
+.contact-section {
+    background: var(--bg-deep);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.contact-form {
+    background: var(--bg-slate);
+    padding: 2.5rem;
+    border-radius: 15px;
+    border: 1px solid var(--card-border);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: var(--bg-deep);
+    border: 1px solid var(--card-border);
+    color: white;
+    border-radius: 5px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--accent);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--accent);
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* --- 11. FOOTER --- */
+footer {
+    padding: 4rem;
+    text-align: center;
+    color: var(--text-dim);
+    background: var(--bg-deep);
+    border-top: 1px solid var(--card-border);
+    font-size: 0.8rem;
+}
+
+/* --- 12. ANIMATIONS & RESPONSIVE --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: var(--transition);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+
+    .hero-flex,
+    .about-flex,
+    .info-grid,
+    .contact-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-flex {
+        flex-direction: column-reverse;
+        padding-top: 100px;
+    }
+
+    .about-flex {
+        gap: 2rem;
+    }
+
+    h2 {
+        justify-content: center;
+    }
+
+    h2::before {
+        display: none;
+    }
+
+    .profile-circle {
+        width: 280px;
+        height: 280px;
+    }
+}
