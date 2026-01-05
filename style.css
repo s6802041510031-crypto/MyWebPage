@@ -210,39 +210,11 @@ h2::before {
     flex: 1.2;
 }
 
-.personal-info {
-    list-style: none;
-    margin-bottom: 1.5rem;
-    color: var(--text-dim);
-}
-
-.personal-info b {
-    color: var(--text-main);
-}
-
 /* --- 6. EDUCATION SECTION (Deep) --- */
 .education-section {
     background: var(--bg-deep);
 }
 
-.info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-}
-
-.info-box {
-    background: var(--bg-slate);
-    padding: 2.5rem;
-    border-radius: 12px;
-    border: 1px solid var(--card-border);
-    transition: 0.4s;
-}
-
-.info-box:hover {
-    border-color: var(--accent);
-    transform: translateY(-5px);
-}
 
 /* --- 7. EXPERIENCE SECTION (Slate) --- */
 .experience-section {
@@ -369,48 +341,6 @@ h2::before {
     background: var(--bg-deep);
 }
 
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-}
-
-.contact-form {
-    background: var(--bg-slate);
-    padding: 2.5rem;
-    border-radius: 15px;
-    border: 1px solid var(--card-border);
-}
-
-input,
-textarea {
-    width: 100%;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    background: var(--bg-deep);
-    border: 1px solid var(--card-border);
-    color: white;
-    border-radius: 5px;
-    outline: none;
-}
-
-input:focus,
-textarea:focus {
-    border-color: var(--accent);
-}
-
-.submit-btn {
-    width: 100%;
-    padding: 1rem;
-    background: var(--accent);
-    border: none;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.3s;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
 .submit-btn:hover {
     background: white;
     transform: translateY(-3px);
@@ -442,11 +372,7 @@ footer {
 
     .hero-flex,
     .about-flex,
-    .info-grid,
-    .contact-grid {
-        flex-direction: column;
-        text-align: center;
-    }
+    
 
     .hero-flex {
         flex-direction: column-reverse;
@@ -468,5 +394,197 @@ footer {
     .profile-circle {
         width: 280px;
         height: 280px;
+    }
+}
+
+/* --- EDUCATION TIMELINE STYLE --- */
+.edu-timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 4rem auto;
+    padding-left: 40px;
+    border-left: 2px solid var(--card-border); /* เส้นยาวแนวตั้ง */
+}
+
+.edu-item {
+    position: relative;
+    margin-bottom: 4rem;
+}
+
+/* จุดวงกลมบนเส้น Timeline */
+.edu-dot {
+    position: absolute;
+    left: -49px; /* ปรับให้ตรงกับเส้นขอบ */
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    background: var(--bg-deep);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.edu-content {
+    background: var(--bg-slate);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid var(--card-border);
+    transition: var(--transition);
+}
+
+.edu-content:hover {
+    border-color: var(--accent);
+    transform: translateX(10px); /* ขยับขวาเล็กน้อยเวลา Hover */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.edu-date {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    background: rgba(197, 163, 88, 0.1);
+    padding: 2px 12px;
+    border-radius: 20px;
+}
+
+.edu-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.faculty {
+    color: var(--text-dim);
+    font-weight: 600;
+}
+
+.sub-edu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--card-border);
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+
+.sub-edu b {
+    color: var(--text-main);
+}
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- CONTACT PAGE SPECIAL STYLE --- */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+/* ฝั่งซ้าย: Details */
+.detail-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--card-border);
+}
+
+.icon-box {
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    background: rgba(197, 163, 88, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    color: var(--accent);
+}
+
+/* ฝั่งขวา: Modern Form */
+.contact-form-container {
+    background: var(--bg-slate);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Label Animation */
+.input-group {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--card-border);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group label {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    color: var(--text-dim);
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+    top: -20px;
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: var(--accent);
+}
+
+/* Glowing Button */
+.glow-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: var(--accent);
+    color: var(--bg-deep);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.4s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.glow-btn:hover {
+    box-shadow: 0 0 25px rgba(197, 163, 88, 0.4);
+    transform: translateY(-3px);
+    background: #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
     }
 }
